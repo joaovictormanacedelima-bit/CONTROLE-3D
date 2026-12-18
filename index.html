@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16a34a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Filamentos A1">
+<title>Filamentos A1 · Mobile</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1c2433;--mut:#6b7385;--bd:#e2e6ef;--ac:#16a34a;--ac2:#15803d;--warn:#d97706;--bad:#dc2626}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1117;--card:#171c26;--tx:#e6e9f0;--mut:#98a1b3;--bd:#29303d;--ac:#22c55e;--ac2:#16a34a;--warn:#fbbf24;--bad:#f87171}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-top:env(safe-area-inset-top,0px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:12px 16px;display:flex;align-items:center;gap:10px}
+header h1{font-size:17px;margin:0}
+header small{color:var(--mut);font-size:12px}
+main{max-width:560px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:22px}
+.sec{display:flex;flex-direction:column;gap:12px;scroll-margin-top:70px}
+.sec>h2{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);margin:0 4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;min-width:0}
+.card h3{margin:0 0 12px;font-size:16px}
+.mut{color:var(--mut);font-size:14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;flex-direction:column}
+.kpi small{color:var(--mut);font-size:12px}
+.kpi b{font-size:19px;color:var(--ac);overflow-wrap:anywhere}
+.kpi span{color:var(--mut);font-size:12px}
+.alert{background:color-mix(in srgb,var(--warn) 15%,transparent);border:1px solid var(--warn);border-radius:14px;padding:12px 14px;font-size:14px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.col .val{font-size:10px;color:var(--mut);white-space:nowrap;margin-bottom:3px}
+.col .bar{width:100%;max-width:40px;background:linear-gradient(var(--ac),var(--ac2));border-radius:8px 8px 3px 3px;min-height:2px}
+.col small{margin-top:5px;color:var(--mut);font-size:11px;text-transform:capitalize}
+.sb{margin-bottom:12px}
+.sbh{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:5px}
+.sbh i,.sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--bd);flex:none}
+.sbh span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbh em{font-style:normal;color:var(--mut)}
+.track{height:10px;border-radius:99px;background:var(--bd);overflow:hidden}
+.fill{height:100%;background:var(--ac);border-radius:99px;transition:width .4s}
+.fill.low{background:var(--bad)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form .full{grid-column:1/-1}
+input,select{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:12px;font:inherit;font-size:16px;min-width:0;min-height:46px}
+input[type=color]{padding:4px;height:46px}
+.unit{color:var(--mut);font-size:13px;display:flex;align-items:center}
+.chk{display:flex;align-items:center;gap:8px;color:var(--mut);grid-column:1/-1;min-height:40px}
+.chk input{width:22px;height:22px;min-height:0}
+.btn,.ghost{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--ac);color:#fff;min-height:46px}
+.ghost{background:none;color:var(--ac);border:1px solid var(--bd);font-weight:500}
+.btn.full,.ghost.full{grid-column:1/-1}
+.danger{color:var(--bad)!important}
+.sm{min-height:40px;padding:8px 12px;font-size:14px}
+.spool{display:flex;flex-direction:column;gap:10px}
+.sh{display:flex;gap:10px;align-items:center}
+.sh b{display:block}
+.sh small{color:var(--mut)}
+details{font-size:14px}
+summary{cursor:pointer;color:var(--ac);padding:6px 0;min-height:40px;display:flex;align-items:center}
+details .form{margin:8px 0}
+.acts{display:flex;justify-content:flex-end;gap:8px}
+.hint{color:var(--mut);font-size:13px;margin:10px 0 0}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ph b{flex:1;min-width:0;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.dots{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--bd)}
+.cost{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.cost small{display:block;color:var(--mut);font-size:11px}
+.cost b{font-size:13px}
+.uso{display:grid;grid-template-columns:1fr 84px 40px;gap:8px;margin-bottom:8px;align-items:center}
+.uso select{min-width:0}
+.uso .unit{display:none}
+textarea{width:100%;min-height:110px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:10px;font:12px ui-monospace,monospace}
+nav.bt{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav.bt a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mut);text-decoration:none;font-size:11px;padding:6px 0;min-height:46px;justify-content:center}
+nav.bt a b{font-size:18px;line-height:1}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(140px);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;transition:transform .3s;z-index:20;max-width:90%;font-size:14px}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <span style="font-size:24px">🖨️</span>
+  <div><h1>Filamentos A1</h1><small>Bambu Lab A1 · controle de gasto</small></div>
+  <button id="installBtn" class="ghost sm" hidden style="margin-left:auto">📲 Instalar app</button>
+</header>
+<main id="main"></main>
+<nav class="bt">
+  <a href="#resumo"><b>📊</b>Resumo</a>
+  <a href="#bobinas"><b>🧵</b>Bobinas</a>
+  <a href="#nova"><b>➕</b>Nova</a>
+  <a href="#historico"><b>🗂️</b>Histórico</a>
+  <a href="#config"><b>⚙️</b>Config</a>
+</nav>
+<div id="toast"></div>
+
+<script>
+const KEY='filamentos-a1-v1';
+let db=load();
+let confirmReset=false;
+
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const d=JSON.parse(raw);return{spools:d.spools||[],prints:d.prints||[],cfg:Object.assign({tarifa:0.9,watts:110},d.cfg||{})};}
+  }catch(e){}
+  return{spools:[],prints:[],cfg:{tarifa:0.9,watts:110}};
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(db));}
+  catch(e){toast('Não foi possível salvar neste aparelho');}
+}
+
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=(v,d=2)=>Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const brl=v=>'R$ '+fmt(v);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label=s=>`${s.marca} ${s.material} ${s.cor}`;
+const pct=s=>s.pesoTotal>0?Math.max(0,Math.min(100,s.restante/s.pesoTotal*100)):0;
+const hm=min=>`${Math.floor(min/60)}h${String(min%60).padStart(2,'0')}`;
+const dataBr=iso=>new Date(iso).toLocaleDateString('pt-BR');
+const activeSpools=()=>db.spools.filter(s=>s.ativo);
+const usableSpools=()=>activeSpools().filter(s=>s.restante>0);
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+function totals(){
+  let fil=0,en=0,g=0;
+  db.prints.forEach(p=>{fil+=p.custoFil;en+=p.custoEn;g+=p.usos.reduce((s,u)=>s+u.g,0);});
+  return{fil,en,tot:fil+en,g,n:db.prints.length};
+}
+function lastMonths(n){
+  const out=[];const now=new Date();
+  for(let i=n-1;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    out.push({k:d.getFullYear()+'-'+(d.getMonth()+1),l:d.toLocaleString('pt-BR',{month:'short'}).replace('.',''),v:0});
+  }
+  db.prints.forEach(p=>{
+    const d=new Date(p.data);const k=d.getFullYear()+'-'+(d.getMonth()+1);
+    const m=out.find(x=>x.k===k);if(m)m.v+=p.custoFil+p.custoEn;
+  });
+  return out;
+}
+
+function render(){
+  const y=window.scrollY;
+  document.getElementById('main').innerHTML=`
+  <section class="sec" id="resumo"><h2>Resumo</h2>${vResumo()}</section>
+  <section class="sec" id="bobinas"><h2>Bobinas</h2>${vBobinas()}</section>
+  <section class="sec" id="nova"><h2>Nova impressão</h2>${vNova()}</section>
+  <section class="sec" id="historico"><h2>Histórico</h2>${vHistorico()}</section>
+  <section class="sec" id="config"><h2>Configuração e backup</h2>${vConfig()}</section>`;
+  window.scrollTo(0,y);
+}
+
+/* ---------- RESUMO ---------- */
+const kpi=(t,v,s)=>`<div class="kpi"><small>${t}</small><b>${v}</b><span>${s}</span></div>`;
+function spoolBar(s){
+  const p=pct(s);
+  return `<div class="sb"><div class="sbh"><i style="background:${esc(s.hex)}"></i><span>${esc(label(s))}</span><em>${fmt(s.restante,0)} g</em></div>
+  <div class="track"><div class="fill ${p<=15?'low':''}" style="width:${p}%"></div></div></div>`;
+}
+function vResumo(){
+  const t=totals();
+  const act=activeSpools();
+  const low=act.filter(s=>s.restante>0&&pct(s)<=15);
+  const months=lastMonths(6);
+  const max=Math.max(1,...months.map(m=>m.v));
+  return `
+  <div class="kpis">
+    ${kpi('Gasto total',brl(t.tot),'filamento + energia')}
+    ${kpi('Filamento',brl(t.fil),fmt(t.g,0)+' g usados')}
+    ${kpi('Energia',brl(t.en),'estimativa')}
+    ${kpi('Impressões',t.n,'registradas')}
+  </div>
+  ${low.length?`<div class="alert">⚠️ Bobinas acabando: ${low.map(s=>esc(label(s))).join(', ')}</div>`:''}
+  <div class="card"><h3>Gasto por mês</h3>
+    <div class="chart">${months.map(m=>`<div class="col"><span class="val">${m.v?brl(m.v):''}</span><div class="bar" style="height:${m.v/max*100}%"></div><small>${m.l}</small></div>`).join('')}</div>
+  </div>
+  <div class="card"><h3>Nível das bobinas</h3>
+    ${act.length?act.map(spoolBar).join(''):'<p class="mut">Cadastre bobinas abaixo.</p>'}
+  </div>`;
+}
+
+/* ---------- BOBINAS ---------- */
+function spoolCard(s){
+  const precoKg=s.pesoTotal?s.pago/s.pesoTotal*1000:0;
+  return `<div class="card spool">
+    <div class="sh"><i class="sw" style="background:${esc(s.hex)}"></i>
+      <div><b>${esc(label(s))}</b><small>${fmt(s.restante,0)} de ${fmt(s.pesoTotal,0)} g · ${brl(precoKg)}/kg</small></div></div>
+    <div class="track"><div class="fill ${pct(s)<=15?'low':''}" style="width:${pct(s)}%"></div></div>
+    <details>
+      <summary>Repor ou pesar</summary>
+      <form class="form" onsubmit="refill(event,'${s.id}')">
+        <input name="g" type="number" min="1" step="1" placeholder="g adicionados" required>
+        <input name="pago" type="number" min="0" step="0.01" placeholder="R$ pagos" required>
+        <button class="btn full">Adicionar ao saldo</button>
+      </form>
+      <form class="form" onsubmit="setRest(event,'${s.id}')">
+        <input class="full" name="r" type="number" min="0" step="1" placeholder="Peso na balança (g)" required>
+        <button class="ghost full">Definir saldo</button>
+      </form>
+    </details>
+    <div class="acts"><button class="ghost sm danger" onclick="archive('${s.id}')">Arquivar</button></div>
+  </div>`;
+}
+function vBobinas(){
+  const act=activeSpools();
+  return `
+  <div class="card"><h3>Adicionar bobina</h3>
+    <form class="form" onsubmit="addSpool(event)">
+      <input class="full" name="marca" placeholder="Marca (ex: Bambu)" required>
+      <select name="material">
+        <option>PLA</option><option>PLA+</option><option>PLA Silk</option><option>PETG</option>
+        <option>ABS</option><option>ASA</option><option>TPU</option><option>PA-CF</option><option>Outro</option>
+      </select>
+      <input name="cor" placeholder="Cor" required>
+      <input name="peso" type="number" min="1" step="1" value="1000" required placeholder="Peso (g)">
+      <input name="pago" type="number" min="0" step="0.01" placeholder="R$ pagos" required>
+      <label class="unit">Cor visual <input name="hex" type="color" value="#888888" style="margin-left:8px;width:60px"></label>
+      <button class="btn full">Adicionar bobina</button>
+    </form>
+    <p class="hint">O saldo é descontado sozinho a cada impressão. Use "Repor" ao trocar de bobina ou usar um refil.</p>
+  </div>
+  ${act.length?act.map(spoolCard).join(''):'<p class="mut card">Nenhuma bobina cadastrada.</p>'}`;
+}
+function addSpool(e){
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const peso=+f.get('peso');
+  db.spools.push({id:uid(),marca:f.get('marca').trim(),material:f.get('material'),cor:f.get('cor').trim(),hex:f.get('hex'),
+    pesoTotal:peso,restante:peso,pago:+f.get('pago'),ativo:true});
+  save();toast('Bobina adicionada');render();
+}
+function refill(e,id){
+  e.preventDefault();
+  const s=db.spools.find(x=>x.id===id);if(!s)return;
+  const f=new FormData(e.target);
+  const g=+f.get('g');
+  s.pesoTotal+=g;s.restante+=g;s.pago+=+f.get('pago');
+  save();toast('Filamento reposto');render();
+}
+function setRest(e,id){
+  e.preventDefault();
+  const s=db.spools.find(x=>x.id===id);if(!s)return;
+  const r=Math.max(0,+new FormData(e.target).get('r'));
+  s.restante=r;
+  if(r>s.pesoTotal)s.pesoTotal=r;
+  save();toast('Saldo atualizado');render();
+}
+function archive(id){
+  const s=db.spools.find(x=>x.id===id);if(!s)return;
+  s.ativo=false;save();toast('Bobina arquivada');render();
+}
+
+/* ---------- NOVA IMPRESSÃO ---------- */
+function spoolOptions(){
+  const list=usableSpools();
+  if(!list.length)return '<option value="">Sem bobina com saldo</option>';
+  return list.map(s=>`<option value="${s.id}">${esc(label(s))} (${fmt(s.restante,0)} g)</option>`).join('');
+}
+function usoRow(){
+  return `<div class="uso"><select>${spoolOptions()}</select>
+    <input type="number" min="0.1" step="0.1" placeholder="g">
+    <button type="button" class="ghost sm danger" onclick="this.closest('.uso').remove()">×</button></div>`;
+}
+function addUso(){document.getElementById('usos').insertAdjacentHTML('beforeend',usoRow());}
+function vNova(){
+  return `
+  <div class="card">
+    <form class="form" id="pf" onsubmit="addPrint(event)">
+      <input class="full" name="nome" placeholder="Nome da peça" required>
+      <div class="unit" style="gap:6px"><input name="h" type="number" min="0" step="1" value="1" placeholder="h"> h</div>
+      <div class="unit" style="gap:6px"><input name="m" type="number" min="0" max="59" step="1" value="0" placeholder="min"> min</div>
+      <div class="unit" style="gap:6px;grid-column:1/-1"><input name="watts" type="number" min="1" value="${db.cfg.watts}"> W médios</div>
+      <label class="chk"><input type="checkbox" name="falha"> Falhou</label>
+      <div class="full" id="usos" style="display:flex;flex-direction:column">${usoRow()}</div>
+      <button type="button" class="ghost sm full" onclick="addUso()">+ Outro filamento (multicor)</button>
+      <button class="btn full">Registrar e descontar</button>
+    </form>
+    <p class="hint">Use as gramas estimadas pelo fatiador (Bambu Studio). Tarifa atual: ${brl(db.cfg.tarifa)}/kWh.</p>
+  </div>`;
+}
+function addPrint(e){
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const tempoMin=(+f.get('h'))*60+(+f.get('m'));
+  if(tempoMin<=0)return toast('Informe o tempo de impressão');
+  const watts=+f.get('watts')||0;
+  const usos=[];
+  document.querySelectorAll('#usos .uso').forEach(row=>{
+    const id=row.querySelector('select').value;
+    const g=+row.querySelector('input').value;
+    if(id&&g>0)usos.push({spoolId:id,g});
+  });
+  if(!usos.length)return toast('Adicione ao menos um filamento com gramas');
+
+  const need={};usos.forEach(u=>need[u.spoolId]=(need[u.spoolId]||0)+u.g);
+  for(const id in need){
+    const s=db.spools.find(x=>x.id===id);
+    if(!s||need[id]>s.restante)return toast(`Saldo insuficiente${s?' em '+label(s):''}`);
+  }
+
+  let custoFil=0;
+  const snap=usos.map(u=>{
+    const s=db.spools.find(x=>x.id===u.spoolId);
+    const precoG=s.pago/s.pesoTotal;
+    custoFil+=precoG*u.g;
+    s.restante=Math.max(0,s.restante-u.g);
+    return{spoolId:u.spoolId,g:u.g,precoG,label:label(s),hex:s.hex};
+  });
+  const custoEn=watts*(tempoMin/60)/1000*db.cfg.tarifa;
+
+  db.prints.push({id:uid(),data:new Date().toISOString(),nome:f.get('nome').trim(),tempoMin,watts,
+    tarifa:db.cfg.tarifa,usos:snap,custoFil,custoEn,falha:!!f.get('falha')});
+  save();toast('Impressão registrada');render();
+}
+function delPrint(id){
+  const p=db.prints.find(x=>x.id===id);if(!p)return;
+  p.usos.forEach(u=>{const s=db.spools.find(x=>x.id===u.spoolId);if(s)s.restante+=u.g;});
+  db.prints=db.prints.filter(x=>x.id!==id);
+  save();toast('Impressão removida e filamento devolvido');render();
+}
+
+/* ---------- HISTÓRICO ---------- */
+function printCard(p){
+  const g=p.usos.reduce((s,u)=>s+u.g,0);
+  const total=p.custoFil+p.custoEn;
+  const cores=p.usos.map(u=>`<i style="background:${esc(u.hex||'#888')}"></i>`).join('');
+  return `<div class="card spool">
+    <div class="ph"><b>${esc(p.nome)}</b>${p.falha?'<span class="tag">falhou</span>':''}</div>
+    <small class="mut">${dataBr(p.data)} · ${hm(p.tempoMin)} · ${fmt(g,1)} g</small>
+    <div class="dots">${cores}<span>${p.usos.map(u=>esc(u.label)).join(' + ')}</span></div>
+    <div class="cost">
+      <div><small>Filamento</small><b>${brl(p.custoFil)}</b></div>
+      <div><small>Energia</small><b>${brl(p.custoEn)}</b></div>
+      <div><small>Total</small><b>${brl(total)}</b></div>
+    </div>
+    <div class="acts"><button class="ghost sm danger" onclick="delPrint('${p.id}')">Excluir</button></div>
+  </div>`;
+}
+function vHistorico(){
+  if(!db.prints.length)return '<p class="mut card">Nenhuma impressão registrada ainda.</p>';
+  return [...db.prints].reverse().map(printCard).join('');
+}
+
+/* ---------- CONFIGURAÇÃO E BACKUP ---------- */
+function vConfig(){
+  const data=JSON.stringify({spools:db.spools,prints:db.prints,cfg:db.cfg},null,2);
+  return `
+  <div class="card"><h3>Energia</h3>
+    <form class="form" onsubmit="saveCfg(event)">
+      <div class="unit" style="gap:6px"><input name="tarifa" type="number" min="0" step="0.01" value="${db.cfg.tarifa}"> R$/kWh</div>
+      <div class="unit" style="gap:6px"><input name="watts" type="number" min="1" value="${db.cfg.watts}"> W</div>
+      <button class="btn full">Salvar</button>
+    </form>
+    <p class="hint">Valores padrão são estimativas. Ajuste a tarifa para a sua conta de luz.</p>
+  </div>
+  <div class="card"><h3>Backup</h3>
+    <p class="mut" style="margin:0 0 8px">Copie o texto abaixo para guardar seus dados. Para restaurar, cole um backup e toque em Importar.</p>
+    <textarea readonly onclick="this.select()">${esc(data)}</textarea>
+    <div class="form" style="margin-top:10px">
+      <textarea id="imp" class="full" placeholder="Cole aqui um backup" style="min-height:70px"></textarea>
+      <button class="ghost full" onclick="importData()">Importar</button>
+    </div>
+  </div>
+  <div class="card"><h3>Zona de risco</h3>
+    <button class="ghost danger" onclick="resetAll()">${confirmReset?'Toque de novo para apagar tudo':'Apagar todos os dados'}</button>
+  </div>`;
+}
+function saveCfg(e){
+  e.preventDefault();
+  const f=new FormData(e.target);
+  db.cfg.tarifa=+f.get('tarifa')||0;
+  db.cfg.watts=+f.get('watts')||110;
+  save();toast('Configuração salva');render();
+}
+function importData(){
+  try{
+    const d=JSON.parse(document.getElementById('imp').value);
+    if(!Array.isArray(d.spools)||!Array.isArray(d.prints))throw new Error();
+    db={spools:d.spools,prints:d.prints,cfg:Object.assign({tarifa:0.9,watts:110},d.cfg||{})};
+    save();toast('Backup importado');render();
+  }catch(e){toast('Backup inválido');}
+}
+function resetAll(){
+  if(!confirmReset){confirmReset=true;render();return;}
+  db={spools:[],prints:[],cfg:{tarifa:0.9,watts:110}};
+  confirmReset=false;save();toast('Dados apagados');render();
+}
+
+/* ---------- INSTALAR NO CELULAR ---------- */
+let deferredPrompt=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const installBtn=document.getElementById('installBtn');
+installBtn.hidden=isStandalone;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+window.addEventListener('appinstalled',()=>{installBtn.hidden=true;deferredPrompt=null;toast('App instalado na tela inicial');});
+installBtn.addEventListener('click',async()=>{
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const choice=await deferredPrompt.userChoice;
+    deferredPrompt=null;
+    if(choice.outcome==='accepted')installBtn.hidden=true;
+    return;
+  }
+  toast(isIOS
+    ?'Toque em Compartilhar e depois em "Adicionar à Tela de Início"'
+    :'No menu do navegador, toque em "Instalar app" ou "Adicionar à tela inicial"');
+});
+
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+
+render();
+</script>
+</body>
+</html>
