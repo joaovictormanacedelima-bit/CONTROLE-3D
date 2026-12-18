@@ -1,13 +1,13 @@
 {
-  "name": "Controle de Filamentos A1",
-  "short_name": "Filamentos A1",
+  "name": "Alfred",
+  "short_name": "Alfred",
   "description": "Controle de filamentos e custos de impressão 3D para Bambu Lab A1",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f4f6fb",
-  "theme_color": "#16a34a",
+  "theme_color": "#6366f1",
   "lang": "pt-BR",
   "icons": [
     {
